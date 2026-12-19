@@ -747,6 +747,24 @@ class TembaClientTest(TembaTest):
 
         self.assertRequest(mock_request, "get", "resthook_subscribers", params={"id": 1001, "resthook": "new-mother"})
 
+    def test_get_runs_contact_summary(self, mock_request):
+        response = json.loads(self.read_json("runs"))
+        contact = response["results"][0]["contact"]
+
+        for fields in (
+            {},
+            {"urn": "twitter:example", "urn_display": "Example"},
+            {"name": None, "urn": "facebook:********", "urn_display": None, "anon_display": "000000000"},
+        ):
+            with self.subTest(fields=fields):
+                response["results"][0]["contact"] = {**contact, **fields}
+                mock_request.return_value = MockResponse(200, json.dumps(response))
+
+                result = self.client.get_runs().first().contact
+                self.assertEqual(result.urn, fields.get("urn"))
+                self.assertEqual(result.urn_display, fields.get("urn_display"))
+                self.assertEqual(result.anon_display, fields.get("anon_display"))
+
     def test_get_runs(self, mock_request):
         # check no params
         mock_request.return_value = MockResponse(200, self.read_json("runs"))

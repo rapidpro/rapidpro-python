@@ -260,6 +260,13 @@ class ResthookSubscriber(TembaObject):
 
 
 class Run(TembaObject):
+    class ContactRef(TembaObject):
+        uuid = SimpleField()
+        name = SimpleField()
+        urn = SimpleField()
+        urn_display = SimpleField()
+        anon_display = SimpleField()
+
     class StartRef(TembaObject):
         uuid = SimpleField()
 
@@ -276,7 +283,7 @@ class Run(TembaObject):
 
     uuid = SimpleField()
     flow = ObjectField(item_class=ObjectRef)
-    contact = ObjectField(item_class=ObjectRef)
+    contact = ObjectField(item_class=ContactRef)
     start = ObjectField(item_class=StartRef)
     responded = BooleanField()
     path = ObjectListField(item_class=Step)
