@@ -1,3 +1,13 @@
+## v2.22.3 (2026-12-23)
+ * Bump urllib3 to 2.8.0, idna to 3.15 and certifi to 2026.10.18
+ * Limit the permissions of workflow tokens
+ * Drop .gitignore entries for the retired deploy tooling
+ * Remove codecov integration
+ * Add aggregate Test job so required status check name is stable across CI matrix changes
+ * Update .gitignore to cover .devcontainer and AI agent files
+ * Replace isort with ruff's built-in import sorting
+ * Update GH actions
+
 ## v2.22.2 (2026-03-26)
  * Merge pull request #120 from rapidpro/dependabot/uv/requests-2.33.0
  * Bump requests from 2.32.4 to 2.33.0

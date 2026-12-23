@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -81,7 +81,7 @@ wheels = [
 
 [[package]]
 name = "rapidpro-python"
-version = "2.22.2"
+version = "2.22.3"
 source = { editable = "." }
 dependencies = [
     { name = "iso8601" },
