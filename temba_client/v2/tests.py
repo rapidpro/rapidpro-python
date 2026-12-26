@@ -86,6 +86,16 @@ class TembaClientTest(TembaTest):
 
         self.assertRequest(mock_request, "get", "runs", params={"cursor": "qwERty="})
 
+    def test_resume_cursor_is_local_to_iterator(self, mock_request):
+        mock_request.return_value = MockResponse(200, self.read_json("runs"))
+        query = self.client.get_runs(responded=True)
+
+        next(query.iterfetches(resume_cursor="qwerty="))
+        self.assertRequest(mock_request, "get", "runs", params={"responded": 1, "cursor": "qwerty="})
+
+        query.first()
+        self.assertRequest(mock_request, "get", "runs", params={"responded": 1})
+
     def test_retry_on_rate_exceed(self, mock_request):
         fail_then_success = [MockResponse(429, "", {"Retry-After": 1}), MockResponse(200, self.read_json("runs"))]
         mock_request.side_effect = fail_then_success

@@ -186,7 +186,7 @@ class CursorIterator:
             raise StopIteration()
 
         if self.resume_cursor:
-            self.params["cursor"] = self.resume_cursor
+            self.params = {**self.params, "cursor": self.resume_cursor}
 
         response = self.client._request(
             "get", self.url, params=self.params, retry_on_rate_exceed=self.retry_on_rate_exceed
